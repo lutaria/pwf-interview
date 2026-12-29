@@ -1,0 +1,4 @@
+interface:
+  display_name: "PWF Interview"
+  short_description: "Turn design questions into a file-backed PWF plan"
+  default_prompt: "Use $pwf-interview to refine my idea one question at a time and save a plan for review."
