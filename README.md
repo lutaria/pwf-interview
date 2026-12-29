@@ -1,6 +1,6 @@
 # PWF Interview
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [Simplified Chinese](README.zh-CN.md)
 
 PWF Interview is a Codex skill that turns open questions about requirements and software design into a plan you can review. It saves decisions as you go in the three files managed by [Planning with Files (PWF)](https://github.com/OthmanAdi/planning-with-files). Start a new chat and pick up at the next unanswered question.
 
