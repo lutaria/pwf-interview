@@ -1,6 +1,6 @@
 ---
 name: pwf-interview
-description: "Interview a user to turn an unclear goal or technical tradeoff into a reviewable Planning with Files (PWF) plan. Use for one-question-at-a-time discovery, a batch of design choices, or resuming a saved interview. 适用于逐题访谈、批量澄清和技术方案评审。For routine execution or a status check use ordinary PWF."
+description: "Interview a user to turn an unclear goal or technical tradeoff into a Planning with Files (PWF) plan for review. Use for one question at a time, a batch of independent questions, a software design review, or resuming a saved interview. For routine execution or a status check, use ordinary PWF."
 ---
 
 # PWF Interview
