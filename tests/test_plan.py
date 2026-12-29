@@ -39,7 +39,7 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(list(self.root.iterdir()), [])
 
     def test_resume_keeps_decisions_and_checkpoints(self):
-        state = self.call("--new", "离线导出")
+        state = self.call("--new", "\N{OUTBOX TRAY}")
         task = Path(state["directory"])
         self.assertEqual(task, self.root / ".planning" / state["PLAN_ID"])
         self.assertTrue(state["PLAN_ID"])
