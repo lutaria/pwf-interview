@@ -4,7 +4,7 @@
 
 Identify the outcome, who benefits, and a concrete example of success. Read what is already available, including project constraints and earlier answers. Resolve factual questions from reliable evidence. Let the user decide priorities, tolerable losses, scope and material tradeoffs. Continue independent investigation while a choice is pending when the host supports it.
 
-Start in **interview** mode unless the user requests **batch** or the current plan already records a preference. A request like “一次问完” switches to batch. “逐个问我” switches back. Carry answers, evidence, and open choices across the switch. Record the switch once in the PWF checkpoint. Never restart the task solely to change pace.
+Start in **interview** mode unless the user requests **batch** or the current plan already records a preference. “Ask all the questions at once” switches to batch. “Ask me one question at a time” switches back. Recognize equivalent requests in the user's language. Carry answers, evidence, and open choices across the switch. Record the switch once in the PWF checkpoint. Never restart the task solely to change pace.
 
 ## Choose the next question
 
