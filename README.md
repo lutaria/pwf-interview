@@ -1,31 +1,36 @@
 # PWF Interview
 
-A Codex skill for working out requirements and software designs with the person who will use them. Interview one decision at a time or collect independent questions in a batch. Resume the conversation from an existing [Planning with Files](https://github.com/OthmanAdi/planning-with-files) task.
+**English** · [简体中文](README.zh-CN.md)
 
-## 快速使用
+PWF Interview is a Codex skill that turns open questions about requirements and software design into a plan you can review. It saves decisions as you go in the three files managed by [Planning with Files (PWF)](https://github.com/OthmanAdi/planning-with-files). Start a new chat and pick up at the next unanswered question.
 
-在项目的普通 Codex 会话里输入 `$pwf-interview`，从列表中选择 **PWF Interview**，再描述你希望解决的问题。默认逐题讨论，随时可以改成批量提问。
+## Try an interview
+
+In a regular Codex chat, select `$pwf-interview` and describe the outcome you want. The skill follows your language and asks one question at a time by default.
 
 ```text
-$pwf-interview 帮我设计离线报表导出。逐个问题跟我确认，把方案保存到 PWF，先不实施。
+$pwf-interview Design a daily report export that must be ready by 08:00.
+Save the plan in PWF and stop for review before implementing anything.
 ```
 
-- **批量提问** — “先查现有实现，把剩余的独立问题一次问完。”
-- **恢复访谈** — “继续上次的报表导出方案，先读计划，已确认的选择不用再问。”
-- **只讨论** — “这次只在聊天里讨论，不写文件。”
-- **交给实施** — 确认方案后，明确要求按照同一个 PWF 任务实施并验证。
+Suppose the export sometimes runs late. A question that changes the design is **“If today's data is incomplete at 08:00, should readers see yesterday's report with its date, or wait for today's figures?”**
 
-## What a round looks like
+If you choose the last complete report, the design needs a saved copy and a visible date. The plan should also include a test that delays today's export and checks what readers see at 08:00.
 
-Suppose a report must be ready at 08:00. The existing export job sometimes runs late. A useful first question is “If today's figures are incomplete at 08:00, should the dashboard show yesterday's dated report or wait for fresh data?” That answer affects scheduling, what the reader sees and which failure case to test.
+| To do this | Tell Codex |
+| --- | --- |
+| Ask in batches | “Check the existing code, then ask the remaining independent questions together.” |
+| Resume in a new chat | “$pwf-interview Resume the report export plan. Start with the first open decision.” |
+| Discuss without saving | “Keep this interview in chat. Don't write files.” |
+| Hand off an approved plan | “Use the same PWF task to implement the agreed design and run the checks.” |
 
-The skill records an unanswered choice in `task_plan.md`, research and design tradeoffs in `findings.md`, and the last checkpoint in `progress.md`. After an interruption it reloads those files before probing the next decision. No second brief or background service is required.
+## Install
 
-## Install on macOS or Linux, including WSL
+For saved interviews, use Python 3.9 or later and a personal installation of PWF on macOS or Linux, including WSL. Follow [PWF's Codex setup](https://github.com/OthmanAdi/planning-with-files/blob/v3.37.1/docs/codex.md) on the machine running Codex. For a remote WSL session, install both skills inside WSL.
 
-Use Python 3.9 or newer and a personal installation of Planning with Files. Follow [PWF's Codex setup](https://github.com/OthmanAdi/planning-with-files/blob/v3.37.1/docs/codex.md) on the machine running Codex. For automatic context and progress reminders, review and enable the upstream hooks once. This skill never installs hooks or changes trust settings.
+PWF Interview reuses the PWF hooks you have enabled. Review and enable them once if you want automatic reminders. Installing this skill leaves hook registrations and trust settings unchanged.
 
-From this checkout, use a fresh destination. The commands below leave an existing installation alone.
+For a first install, run these commands in a terminal. The copy step skips an existing installation.
 
 ```sh
 git clone https://github.com/lutaria/pwf-interview.git
@@ -35,26 +40,35 @@ mkdir -p "$HOME/.agents/skills"
 mkdir "$dest" && cp -R skills/pwf-interview/. "$dest/"
 ```
 
-Open a new Codex chat in the project and type `$pwf-interview`. The existing `/plan` command and `$planning-with-files` remain independent. Use a writable session to save plans. A chat-only interview also works without file access.
+Open a new Codex chat in your project and select **PWF Interview**. Use a writable session to save a plan. The official Plan plugin is optional. You can still use `/plan` and `$planning-with-files` independently.
 
-## Storage and verification
+## How a saved interview works
 
-The [bridge](skills/pwf-interview/scripts/plan.py) locates PWF in the personal skills directory or Codex home. Set `PWF_SKILL_DIR` to a trusted absolute PWF directory for another installation. It calls the existing resolver, initializer and validator. It writes only when called with `--new`. PWF controls task IDs and the `.planning/<id>/` layout.
+The skill reads the selected PWF task before asking more questions. When a decision changes, it updates the affected parts of the plan. The same task carries through to implementation.
 
-- For concurrent tasks set `PLAN_ID` in the host environment before starting the chat. A shell variable set in one tool call cannot affect the host's hooks.
-- `PWF_PLAN_ROOT` selects an existing physical project directory. When several tasks exist, the bridge asks for an explicit selection.
-- Review the plan before starting implementation. A valid file format alone says nothing about whether the proposed work is complete.
-- Keep secrets out of planning records. Hook previews may enter the model context. Avoid committing private plans.
+| PWF file | What the interview records |
+| --- | --- |
+| `task_plan.md` | Goal, next question, confirmed decisions and reasons |
+| `findings.md` | Requirements, evidence, design alternatives and tradeoffs |
+| `progress.md` | Interview mode, last checkpoint and where to resume |
 
-From the checkout, exercise the bridge in temporary projects with a real PWF installation. The second command runs the seven upstream hook handlers directly. Use only a hook directory you trust.
+The [Python helper](skills/pwf-interview/scripts/plan.py) calls PWF's own scripts to select, initialize and validate plans. It creates a plan only with `--new`. PWF assigns the task ID and manages `.planning/<id>/`.
+
+- If multiple plans exist, choose one explicitly. For concurrent sessions, set `PLAN_ID` in the host environment before starting Codex so the hooks use the same task.
+- To use a different project root, set `PWF_PLAN_ROOT` to its absolute, physical directory path. To use a custom PWF installation, set `PWF_SKILL_DIR` to its trusted absolute path.
+- Keep secrets out of the files. Hook previews can enter the model context. Review private plans before committing project files.
+
+## Verify the installation
+
+Run these commands from the cloned repository. The tests use temporary projects and a real PWF installation. The second command runs all seven upstream hook handlers directly, so use a hook directory you trust.
 
 ```sh
 python3 -IB tests/test_plan.py
 PWF_TEST_HOOKS="$HOME/.codex/hooks" python3 -IB tests/test_hooks.py
 ```
 
-These checks cover selection, isolation, persistence, validation and hook output. They do not run a language model or change Codex settings. Tested with PWF 3.32.1 on WSL and 3.37.1 on macOS.
+The tests cover plan selection, isolation, persistence, validation and hook output. They run without a language model and leave Codex settings unchanged. All eight tests passed with PWF 3.37.1 on macOS and WSL. The suite also passed with PWF 3.32.1 on WSL.
 
-## Design
+## Design notes
 
-[Interview rules](skills/pwf-interview/references/interview.md) and the [software guide](skills/pwf-interview/references/disciplines/software.md) are independently written adaptations of the interview and technical walkthrough methods in OpenAI's Plan workflow. The official Plan plugin is optional. Planning with Files remains a separate upstream dependency.
+The [interview guide](skills/pwf-interview/references/interview.md) explains how to choose the next question and when to stop. The [software design guide](skills/pwf-interview/references/disciplines/software.md) shows how to compare alternatives using the same success and failure cases. Both are independently written adaptations of methods from OpenAI's Plan workflow.
